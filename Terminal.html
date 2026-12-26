@@ -75,29 +75,14 @@ function connectTerminal(element) {
 const terminal = api.key && document.createElement('pre');
 const printFrame = terminal && connectTerminal(terminal);
 const panel = api.draw && document.createElement('canvas');
-const present = panel && connectDisplay(panel);
 api.start(stack, stack, pool);
+const present = panel && connectDisplay(panel);
 
 const contact = {down:1, move:2, up:3, key:4, deadline:254, open:255};
 let timer, stopped = false, touch = !terminal;
 
-function connectDisplay(canvas) {
-    const width = canvas.width = api.width(stack);
-    const height = canvas.height = api.height(stack);
-    api.memory.grow(Math.ceil(width * height * 4 / pageBytes));
-    const source = new Uint32Array(api.memory.buffer, pixels, width * height);
-    const context = canvas.getContext('2d', {alpha:false});
-    const frame = context.createImageData(width, height);
-    const output = new Uint32Array(frame.data.buffer);
-    return () => {
-        // QEMU B8G8R8X8 to ImageData RGBA. No canvas text or drawing operations.
-        for (let i=0; i<source.length; i++) {
-            const c = source[i];
-            output[i] = 0xff000000 | ((c & 255) << 16) | (c & 0xff00) | ((c >> 16) & 255);
-        }
-        context.putImageData(frame, 0, 0);
-    };
-}
+/* WEBGL_SCRIPT */
+/* DISPLAY_SCRIPT */
 function processMain(reserve) {
     let runtime, base, surface;
     self.onmessage = event => {

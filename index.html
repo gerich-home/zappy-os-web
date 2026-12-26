@@ -13,32 +13,37 @@ header{font-weight:700;font-size:21px}
 h1{font-size:clamp(34px,6vw,64px);letter-spacing:-.05em;line-height:1.07;margin:1.1em 0 .4em}
 p,footer{color:#b4c1d2}
 nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(255px,100%),1fr));gap:16px;margin:42px 0}
-a{--ink:#77e6da;padding:24px;border:1px solid #354354;background:#19212d;border-radius:18px;color:inherit;text-decoration:none}
-a:nth-child(2){--ink:#b6afff}a:nth-child(3){--ink:#ffc778}
-a:hover,a:focus-visible{border-color:var(--ink);background:#202b39}
+article{display:flex;flex-direction:column;--ink:#77e6da;padding:24px;border:1px solid #354354;background:#19212d;border-radius:18px;color:inherit;text-decoration:none}
+article:nth-child(2){--ink:#b6afff}article:nth-child(3){--ink:#ffc778}
+.links{display:flex;gap:8px;margin-top:auto;padding-top:24px}
+a{flex:1;display:grid;place-items:center;min-height:46px;color:var(--ink);font-weight:600;font-size:15px;text-decoration:none;border:1px solid #48576c;border-radius:10px}
+a:hover,a:focus-visible{border-color:var(--ink);background:#253446}
 svg{width:42px;height:42px;stroke:var(--ink);stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .row{justify-content:space-between;font-size:27px;font-weight:650;margin-top:24px}
-.row span{color:var(--ink)}a p{margin:8px 0 0}
+.row span{color:var(--ink)}article p{margin:8px 0 0}
 footer{border-top:1px solid #303a47;padding-top:20px;font-size:14px}
-@media(max-width:600px){nav{margin:24px 0}a{padding:18px}svg{float:left;margin-right:16px}.row{margin:0;font-size:22px}a p{clear:both;padding-top:8px}}
+@media(max-width:600px){nav{margin:24px 0}article{padding:18px}svg{float:left;margin-right:16px}.row{margin:0;font-size:22px}article p{clear:both;padding-top:8px}}
 </style>
 <main>
 <header><span class="logo">Z</span>Zappy OS</header>
 <h1>Запустить в браузере</h1>
-<p>Экспериментальная ОС на C# и WebAssembly. Выберите интерфейс.</p>
+<p>Выберите интерфейс и способ отрисовки. Canvas 2D использует процессор, WebGL 2 — графические шейдеры.</p>
 <nav aria-label="Варианты запуска">
-<a href="Touch.html">
+<article>
 <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="10" y="3" width="20" height="34" rx="4"/><path d="M17 7h6M18 33h4"/></svg>
-<div class="row">Touch <span>→</span></div>
-<p>Сенсорный экран и экранная клавиатура. Подходит для телефона.</p></a>
-<a href="Terminal.html">
+<div class="row">Touch</div>
+<p>Сенсорный экран и экранная клавиатура. Подходит для телефона.</p>
+<div class="links"><a href="Touch.html" aria-label="Touch Canvas 2D">Canvas 2D</a><a href="Touch.html#webgl2" aria-label="Touch WebGL 2">WebGL 2</a></div></article>
+<article>
 <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="6" width="34" height="28" rx="4"/><path d="m10 15 6 5-6 5m10 0h8"/></svg>
-<div class="row">Terminal <span>→</span></div>
-<p>Терминал с редактором и калькулятором. Tab переключает окна.</p></a>
-<a href="Dual.html">
+<div class="row">Terminal</div>
+<p>Терминал с редактором и калькулятором. Tab переключает окна.</p>
+<div class="links"><a href="Terminal.html">Открыть терминал</a></div></article>
+<article>
 <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 13h29l-7-7m8 21H6l7 7"/></svg>
-<div class="row">Dual <span>→</span></div>
-<p>Оба интерфейса в одном сеансе. Нажмите F2 для перехода из терминала в Touch.</p></a>
+<div class="row">Dual</div>
+<p>Оба интерфейса в одном сеансе. Нажмите F2 для перехода из терминала в Touch.</p>
+<div class="links"><a href="Dual.html" aria-label="Dual Canvas 2D">Canvas 2D</a><a href="Dual.html#webgl2" aria-label="Dual WebGL 2">WebGL 2</a></div></article>
 </nav>
 <footer>Всё выполняется на вашем устройстве. После перезагрузки страницы данные сеанса исчезнут.</footer>
 </main>
